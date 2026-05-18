@@ -1,0 +1,40 @@
+@startuml
+
+class Livro {
+  - titulo : String
+  - autor : String
+  - categoria : String
+  - isbn : String
+  - paginas : int
+}
+
+class LivroFactory {
+  - livros : Map<String, Livro>
+  + getLivro(...) : Livro
+  + getTotalLivros() : int
+}
+
+class Emprestimo {
+  - aluno : String
+  - matricula : String
+  - dataEmprestimo : String
+  - livro : Livro
+  + exibirDetalhes() : void
+}
+
+class Biblioteca {
+  - emprestimos : List<Emprestimo>
+  + realizarEmprestimo() : void
+  + listarEmprestimos() : void
+  + totalEmprestimos() : int
+}
+
+class Main
+
+LivroFactory --> Livro
+Emprestimo --> Livro
+Biblioteca --> Emprestimo
+Main --> Biblioteca
+Main --> LivroFactory
+
+@enduml
